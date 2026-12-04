@@ -26,3 +26,25 @@ describe('tanggal WIB', () => {
     expect(shiftMonth(2026, 1, -1)).toEqual({ year: 2025, month: 12 });
   });
 });
+
+import { currentWeekDays, dayDiff, formatRange, greeting, relativeDay } from '../src/lib/format/date';
+
+describe('helper tanggal tambahan', () => {
+  const now = new Date('2026-12-04T13:00:00Z'); // Jumat 4 Des 20:00 WIB
+  it('relatif hari', () => {
+    expect(relativeDay('2026-12-04T12:00:00Z', now)).toBe('Hari ini');
+    expect(relativeDay('2026-12-05T11:00:00Z', now)).toBe('Besok');
+    expect(relativeDay('2026-12-12T11:00:00Z', now)).toBe('Sab, 12 Des');
+    expect(dayDiff('2026-12-12T11:00:00Z', now)).toBe(8);
+  });
+  it('rentang tanggal', () => {
+    expect(formatRange('2026-12-04T12:00:00Z', '2026-12-06T01:00:00Z')).toBe('4–6 Des');
+    expect(formatRange('2026-12-31T11:00:00Z', '2027-01-01T01:00:00Z')).toBe('31 Des – 1 Jan');
+    expect(formatRange('2026-12-13T01:00:00Z', '2026-12-13T01:00:00Z')).toBe('13 Des');
+  });
+  it('sapaan & minggu ini', () => {
+    expect(greeting(now)).toBe('Selamat malam');
+    const week = currentWeekDays(now);
+    expect(formatRange(week[0], week[6])).toBe('30 Nov – 6 Des');
+  });
+});

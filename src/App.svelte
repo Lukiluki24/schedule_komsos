@@ -83,13 +83,13 @@
     text-align: center;
   }
   .content {
-    padding: 1rem 1rem calc(var(--nav-h) + 1.5rem);
-    max-width: 1100px;
+    padding: 0 16px calc(var(--nav-h) + 40px);
+    max-width: 1240px;
   }
   @media (min-width: 900px) {
     .content {
-      margin-left: var(--sidebar-w);
-      padding: 1.5rem 2rem;
+      margin-left: calc(var(--sidebar-w) + 16px);
+      padding: 20px 24px 40px 0;
     }
   }
 </style>

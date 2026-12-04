@@ -91,3 +91,41 @@ export function currentYearMonth(now = new Date()): { year: number; month: numbe
   const p = wib(now);
   return { year: p.year, month: p.month };
 }
+
+/** Selisih hari kalender WIB: 0 = hari ini, 1 = besok. */
+export function dayDiff(iso: string, now = new Date()): number {
+  return wib(iso).dayNumber - wib(now).dayNumber;
+}
+
+/** "Hari ini" / "Besok" / "Sab, 5 Des" */
+export function relativeDay(iso: string, now = new Date()): string {
+  const d = dayDiff(iso, now);
+  if (d === 0) return 'Hari ini';
+  if (d === 1) return 'Besok';
+  return formatTanggalPendek(iso);
+}
+
+/** "4–6 Des", "13 Des", "31 Des – 1 Jan" */
+export function formatRange(fromIso: string, toIso: string): string {
+  const a = wib(fromIso);
+  const b = wib(toIso);
+  if (a.dayNumber === b.dayNumber) return `${a.day} ${BULAN_PENDEK[a.month - 1]}`;
+  if (a.month === b.month && a.year === b.year) return `${a.day}–${b.day} ${BULAN_PENDEK[a.month - 1]}`;
+  return `${a.day} ${BULAN_PENDEK[a.month - 1]} – ${b.day} ${BULAN_PENDEK[b.month - 1]}`;
+}
+
+/** Sapaan menurut jam WIB. */
+export function greeting(now = new Date()): string {
+  const h = wib(now).hour;
+  if (h < 11) return 'Selamat pagi';
+  if (h < 15) return 'Selamat siang';
+  if (h < 18) return 'Selamat sore';
+  return 'Selamat malam';
+}
+
+/** Senin–Minggu minggu ini (WIB), sebagai ISO tengah hari tiap tanggal. */
+export function currentWeekDays(now = new Date()): string[] {
+  const p = wib(now);
+  const monday = p.day - ((p.weekday + 6) % 7);
+  return Array.from({ length: 7 }, (_, i) => wibToUtc(p.year, p.month, monday + i, 12).toISOString());
+}

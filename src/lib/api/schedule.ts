@@ -125,3 +125,21 @@ export async function fetchMyDuties(profileId: string): Promise<MyDuty[]> {
   ];
   return duties.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 }
+
+export interface EventPerson {
+  profileId: string;
+  positionId: number;
+}
+
+/** Semua petugas satu event (untuk "Bertugas bersama …"). */
+export async function fetchEventPeople(eventId: string): Promise<EventPerson[]> {
+  const { data, error } = await supabase
+    .from('assignments')
+    .select('profile_id, event_slots!inner(position_id)')
+    .eq('event_id', eventId);
+  if (error) throw error;
+  return (data as unknown as { profile_id: string; event_slots: { position_id: number } }[]).map((r) => ({
+    profileId: r.profile_id,
+    positionId: r.event_slots.position_id,
+  }));
+}

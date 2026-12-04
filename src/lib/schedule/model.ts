@@ -75,3 +75,26 @@ export function sortPositions(positions: Position[]): Position[] {
 export function sortEvents<T extends { starts_at: string }>(events: T[]): T[] {
   return [...events].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 }
+
+export interface MonthStats {
+  events: number;
+  unfilled: number;
+  changed: number;
+  mine: number;
+}
+
+/** Angka untuk kartu statistik di atas tabel. */
+export function monthStats(events: ScheduleEvent[], myId: string): MonthStats {
+  let unfilled = 0;
+  let changed = 0;
+  let mine = 0;
+  for (const e of events) {
+    if (e.is_cancelled) continue;
+    if (involves(e, myId)) mine++;
+    for (const s of e.event_slots) {
+      if (!e.is_full_team) unfilled += Math.max(0, s.required_count - s.assignments.length);
+      changed += s.assignments.filter(hasMarker).length;
+    }
+  }
+  return { events: events.filter((e) => !e.is_cancelled).length, unfilled, changed, mine };
+}

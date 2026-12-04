@@ -531,10 +531,19 @@ Di HP, tabel diganti kartu per event agar tidak perlu geser horizontal.
 
 ### Gaya visual
 
-- Font sistem (tanpa unduh font web) agar cepat.
+Tema **Matcha + Pink** (diputuskan 4 Des 2026; acuan: kanvas desain "Jadwal Komsos — Desain UI", layout A tema matcha). Token warna ada di `src/app.css`.
+
+- Latar matcha sangat pucat `#F2F5EA`, kartu putih `#FFFFFF` bergaris tepi tipis `#DCE3CF`, tanpa ornamen.
+- Header, sidebar, tombol utama: matcha tua `#36502A`. Aksen pink `#F4A7B9` (teks marun `#4A1726`): tanggal hari ini, menu aktif, hitung mundur. Cincin "tugasmu" pink tua `#C2375F`.
+- Kartu "Tugas berikutnya": matcha muda `#A7C584`.
+- Pos: OBS matcha, Sosmed pink, Perkap hojicha (krem coklat); latar sel sangat pucat. FULL TIM: matcha tua.
+- Tiap anggota punya avatar inisial berwarna (tetap per orang).
+- Font: Plus Jakarta Sans, di-host sendiri (latin ~27 KB, `font-display: swap`, teks langsung tampil dengan font sistem lalu berganti). Pengecualian sadar dari aturan "font sistem" demi tampilan; tidak menambah JS.
+- Teks utama `#141C10`, sekunder `#3F4A36` (kontras AA di atas latar & putih).
 - Ukuran tap minimal 44 px, teks dasar 16 px.
-- Mode gelap mengikuti pengaturan HP; warna penanda tetap terbedakan di mode gelap.
-- Arti warna: biru = berubah dari jadwal awal, kuning = belum terisi, merah/abu = pos tidak diperlukan atau event dibatalkan. Penanda tidak hanya mengandalkan warna (selalu ada ikon ⇄) agar tetap terbaca oleh pengguna buta warna.
+- Mode gelap mengikuti pengaturan HP (versi matcha gelap); warna penanda tetap terbedakan di mode gelap.
+- Arti warna penanda (sama di semua mode): biru langit + ⇄ = berubah dari jadwal awal, oranye putus-putus "(?)" = belum terisi, abu bergaris = pos tidak diperlukan, dicoret/pudar = event dibatalkan. Penanda tidak hanya mengandalkan warna (selalu ada ikon/teks) agar tetap terbaca oleh pengguna buta warna.
+- Ekspor PNG/PDF tetap meniru spreadsheet lama (hijau/kuning/abu) karena dibagikan ke luar app.
 
 ## Kebutuhan non-fungsional
 

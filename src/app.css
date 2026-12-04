@@ -1,52 +1,100 @@
+/* Tema "Matcha + Pink" — lihat kanvas desain (layout A, tema matcha). */
 :root {
-  --bg: #f6f7f9;
+  --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg: #f2f5ea;
   --surface: #ffffff;
-  --text: #1b1f24;
-  --muted: #5b6470;
-  --border: #d8dde3;
-  --primary: #1f5f8b;
+  --surface-2: #ffffff;
+  --text: #141c10;
+  --muted: #3f4a36;
+  --border: #dce3cf;
+
+  /* matcha tua: header, sidebar, tombol utama */
+  --primary: #36502a;
   --primary-text: #ffffff;
+  --primary-soft: #dce8c8;
+  --header-bg: #36502a;
+  --header-text: #ffffff;
+  --header-soft: #e8f0dc;
+  --header-btn: rgba(255, 255, 255, 0.14);
+
+  /* pink: aksen (pilihan aktif, CTA, penanda tugasmu) */
+  --accent: #f4a7b9;
+  --accent-text: #4a1726;
+  --accent-strong: #c2375f;
+
+  /* kartu "tugas berikutnya" */
+  --hero-bg: #a7c584;
+  --hero-text: #141c10;
+  --hero-soft: #1f3314;
+  --hero-pill: rgba(255, 255, 255, 0.45);
+
+  /* pos */
+  --obs-bg: #cfe0b4; --obs-fg: #2f4a1e; --obs-acc: #7fa35a; --obs-tint: #f8faf4;
+  --sosmed-bg: #f8d3dc; --sosmed-fg: #7a1f3d; --sosmed-acc: #e8879c; --sosmed-tint: #fef9fa;
+  --perkap-bg: #e8dcc4; --perkap-fg: #4e3b22; --perkap-acc: #a88b5e; --perkap-tint: #fbf9f5;
+  --full-bg: #36502a; --full-fg: #ffffff;
+
+  /* status */
+  --changed-bg: #e0f2fe; --changed-text: #075985; --changed-ring: #38bdf8;
+  --unknown-bg: #fff7ed; --unknown-text: #9a3412; --unknown-border: #fb923c;
+  --nn-a: #eef1e6; --nn-b: #e2e7d6; --nn-text: #55604a;
   --danger: #b42318;
-  --warn-bg: #fff4ce;
-  --warn-text: #6b4e00;
-  --changed-bg: #dbeeff;
-  --pos-obs: #b7e1cd;
-  --pos-sosmed: #fff2cc;
-  --pos-perkap: #d9d9d9;
-  --not-needed-bg: #f4cccc;
-  --sunday: #c62828;
-  --week-0: #d9ead3;
-  --week-1: #ead1f5;
-  --week-2: #d5c6ec;
-  --week-3: #cfe2f3;
-  --radius: 10px;
-  --nav-h: 60px;
-  --sidebar-w: 220px;
-  color-scheme: light dark;
+  --warn-bg: #fdf0f3; --warn-border: #f8d3dc; --warn-text: #7a1f3d;
+
+  /* tanggal & minggu */
+  --date-bg: #e6ecd8; --date-fg: #2f4a1e;
+  --sun-bg: #fce4ea; --sun-fg: #9f1239;
+  --week-0: #4f6f3a; --week-1: #c2375f; --week-2: #5e7f3f; --week-3: #8a6d3b;
+  --week-tint-0: #f5f8ef; --week-tint-1: #fdf5f7; --week-tint-2: #f5f8ef; --week-tint-3: #faf6ef;
+  --week-text: #ffffff;
+
+  --radius: 16px;
+  --radius-lg: 24px;
+  --nav-h: 68px;
+  --sidebar-w: 250px;
+  --shadow: 0 8px 24px rgba(31, 42, 26, 0.12);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111418;
-    --surface: #1b2027;
-    --text: #e8ebef;
-    --muted: #9aa4b1;
-    --border: #2f3742;
-    --primary: #6fb3e6;
-    --primary-text: #0b1620;
-    --danger: #ff7b72;
-    --warn-bg: #3d3200;
-    --warn-text: #ffe08a;
-    --changed-bg: #12385a;
-    --pos-obs: #1f4d37;
-    --pos-sosmed: #4d4220;
-    --pos-perkap: #3a3d42;
-    --not-needed-bg: #4a2626;
-    --sunday: #ff8a80;
-    --week-0: #24402a;
-    --week-1: #3b2a45;
-    --week-2: #33294d;
-    --week-3: #1f3448;
+    --bg: #12170f;
+    --surface: #1b2317;
+    --surface-2: #222c1d;
+    --text: #e9efe1;
+    --muted: #a7b39a;
+    --border: #2e3a28;
+
+    --primary: #a7c584;
+    --primary-text: #142010;
+    --primary-soft: #2c3a25;
+    --header-bg: #22301b;
+    --header-text: #e9efe1;
+    --header-soft: #b9c9a3;
+    --header-btn: rgba(255, 255, 255, 0.08);
+
+    --accent-strong: #f4a7b9;
+
+    --obs-bg: #33502a; --obs-fg: #dcebc8; --obs-tint: #1e2a19;
+    --sosmed-bg: #5a2333; --sosmed-fg: #fbd5de; --sosmed-tint: #2a1a1f;
+    --perkap-bg: #4a3d28; --perkap-fg: #eadfc8; --perkap-tint: #262019;
+    --full-bg: #a7c584; --full-fg: #142010;
+
+    --changed-bg: #0c3a52; --changed-text: #bae6fd;
+    --unknown-bg: #3a2410; --unknown-text: #fed7aa;
+    --nn-a: #232b1e; --nn-b: #2b3525; --nn-text: #a7b39a;
+    --danger: #ff8a80;
+    --warn-bg: #2a1a1f; --warn-border: #5a2333; --warn-text: #fbd5de;
+
+    --date-bg: #263220; --date-fg: #dcebc8;
+    --sun-bg: #3a1a22; --sun-fg: #fca5a5;
+    --week-0: #a7c584; --week-1: #f4a7b9; --week-2: #c9dda9; --week-3: #d9c29a;
+    --week-tint-0: #1e2a19; --week-tint-1: #2a1a1f; --week-tint-2: #1e2a19; --week-tint-3: #262019;
+    --week-text: #10170c;
+
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
   }
 }
 
@@ -64,16 +112,19 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.5 var(--font);
 }
 
 h1, h2, h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0 0 0.75rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 a {
   color: var(--primary);
+  font-weight: 600;
 }
 
 button,
@@ -90,23 +141,35 @@ textarea {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  padding: 0 1.1rem;
+  border-radius: 14px;
+  border: 0;
   background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .btn-primary {
   background: var(--primary);
-  border-color: var(--primary);
   color: var(--primary-text);
-  font-weight: 600;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
 }
 
 .field {
@@ -115,27 +178,47 @@ textarea {
   margin-bottom: 1rem;
 }
 
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .field input {
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  min-height: 52px;
+  padding: 0 1rem;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+}
+
+.field input:focus {
+  border-color: var(--primary);
+  outline: none;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   padding: 1rem;
 }
 
 .banner {
-  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
   border-radius: var(--radius);
   background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
   color: var(--warn-text);
+  font-size: 0.875rem;
   margin-bottom: 1rem;
+}
+
+.banner a {
+  color: inherit;
+  font-weight: 800;
 }
 
 .error {
@@ -147,7 +230,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--accent-strong);
   outline-offset: 2px;
 }
 
@@ -161,35 +244,88 @@ textarea {
 }
 
 .badge {
-  display: inline-block;
-  padding: 0.1rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--text);
 }
 
 .badge-draft {
-  background: var(--warn-bg);
-  color: var(--warn-text);
+  background: var(--unknown-bg);
+  color: var(--unknown-text);
 }
 
-.me {
+.badge-published {
+  background: var(--obs-bg);
+  color: var(--obs-fg);
+}
+
+/* Blok header berwarna di atas halaman: penuh lebar di HP, kartu di desktop. */
+.page-head {
+  margin: 0 -16px 16px;
+  padding: 20px 20px 18px;
+  border-radius: 0 0 28px 28px;
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+@media (min-width: 900px) {
+  .page-head {
+    margin: 0 0 20px;
+    border-radius: 28px;
+  }
+}
+/* Judul halaman biasa (tanpa blok berwarna) */
+.page-title {
+  padding-top: 20px;
+}
+@media (min-width: 900px) {
+  .page-title {
+    padding-top: 0;
+  }
+}
+
+/* chip pos (OBS / Sosmed / Perkap / FULL TIM) */
+.pos-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pos-obs { background: var(--obs-bg); color: var(--obs-fg); }
+.pos-sosmed { background: var(--sosmed-bg); color: var(--sosmed-fg); }
+.pos-perkap { background: var(--perkap-bg); color: var(--perkap-fg); }
+.pos-full { background: var(--full-bg); color: var(--full-fg); }
+
+/* segmented control (filter, tab) */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.segmented button {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
+  cursor: pointer;
 }
-
-.changed {
-  background: var(--changed-bg);
-  border-radius: 4px;
-  padding: 0 0.2rem;
-}
-
-.unknown {
-  background: var(--warn-bg);
-  color: var(--warn-text);
-  border-radius: 4px;
-  padding: 0 0.2rem;
+.segmented button[aria-pressed='true'],
+.segmented button[aria-selected='true'] {
+  background: var(--primary);
+  color: var(--primary-text);
 }

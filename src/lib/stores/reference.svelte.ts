@@ -31,3 +31,14 @@ export function positionName(positionId: number | null): string {
   if (positionId === null) return 'FULL TIM';
   return ref.data?.positions.find((p) => p.id === positionId)?.short_name ?? '?';
 }
+
+/** Kode pos ('obs' | 'sosmed' | 'perkap') untuk kelas warna; null = FULL TIM. */
+export function positionCode(positionId: number | null): string | null {
+  if (positionId === null) return null;
+  return ref.data?.positions.find((p) => p.id === positionId)?.code ?? null;
+}
+
+export function positionFullName(positionId: number | null): string {
+  if (positionId === null) return 'FULL TIM KOMSOS';
+  return ref.data?.positions.find((p) => p.id === positionId)?.name ?? '?';
+}

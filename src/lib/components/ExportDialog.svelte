@@ -97,9 +97,10 @@
     max-height: calc(100dvh - 1rem);
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--surface);
     color: var(--text);
+    box-shadow: var(--shadow);
   }
   dialog::backdrop {
     background: rgb(0 0 0 / 0.5);
@@ -120,21 +121,30 @@
   }
   .tabs {
     display: flex;
-    gap: 0.25rem;
-    margin: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
+    gap: 4px;
+    margin: 0.9rem 0;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--bg);
   }
   .tabs button {
-    min-height: 44px;
+    flex: 1;
+    min-height: 42px;
     padding: 0 1rem;
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-radius: 12px;
     background: none;
+    color: var(--muted);
+    font-weight: 700;
     cursor: pointer;
   }
   .tabs button[aria-selected='true'] {
-    border-bottom-color: var(--primary);
-    font-weight: 600;
+    background: var(--primary);
+    color: var(--primary-text);
+  }
+  .actions .btn:not(.btn-primary),
+  .close {
+    border: 1px solid var(--border);
   }
   textarea {
     width: 100%;

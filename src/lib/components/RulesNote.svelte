@@ -4,7 +4,7 @@
 </script>
 
 {#if lines.length}
-  <section class="rules">
+  <section class="card rules">
     <h2>Tata tertib petugas</h2>
     <ol>
       {#each lines as l, i (i)}<li>{l}</li>{/each}
@@ -14,7 +14,7 @@
 
 <style>
   .rules {
-    margin-top: 1.5rem;
+    margin-top: 16px;
     font-size: 0.9rem;
     color: var(--muted);
   }
@@ -25,5 +25,7 @@
   ol {
     padding-left: 1.25rem;
     margin: 0;
+    display: grid;
+    gap: 4px;
   }
 </style>

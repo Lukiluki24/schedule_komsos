@@ -1,6 +1,7 @@
 <script lang="ts">
   import { formatBulan, shiftMonth } from '../format/date';
   import { href } from '../router.svelte';
+  import Icon from './Icon.svelte';
 
   let { year, month, base }: { year: number; month: number; base: string } = $props();
   const prev = $derived(shiftMonth(year, month, -1));
@@ -8,28 +9,27 @@
 </script>
 
 <div class="month-nav">
-  <a class="btn" href={href(`${base}/${prev.year}/${prev.month}`)} aria-label="Bulan sebelumnya: {formatBulan(prev.year, prev.month)}">‹</a>
+  <a class="btn icon-btn" href={href(`${base}/${prev.year}/${prev.month}`)} aria-label="Bulan sebelumnya: {formatBulan(prev.year, prev.month)}">
+    <Icon name="chevL" stroke={2.4} />
+  </a>
   <h1>{formatBulan(year, month)}</h1>
-  <a class="btn" href={href(`${base}/${next.year}/${next.month}`)} aria-label="Bulan berikutnya: {formatBulan(next.year, next.month)}">›</a>
+  <a class="btn icon-btn" href={href(`${base}/${next.year}/${next.month}`)} aria-label="Bulan berikutnya: {formatBulan(next.year, next.month)}">
+    <Icon name="chevR" stroke={2.4} />
+  </a>
 </div>
 
 <style>
   .month-nav {
-    display: grid;
-    grid-template-columns: 44px 1fr 44px;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 8px;
   }
   h1 {
     margin: 0;
-    text-align: center;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
+    white-space: nowrap;
   }
   .btn {
-    padding: 0;
-    text-decoration: none;
-    color: var(--text);
-    font-size: 1.4rem;
+    border: 1px solid var(--border);
   }
 </style>

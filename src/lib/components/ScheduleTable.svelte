@@ -2,87 +2,122 @@
   import type { Position, ScheduleEvent } from '../schedule/types';
   import { cellFor } from '../schedule/model';
   import { groupByWeek } from '../format/weeks';
-  import { formatJam, formatTanggalPendek, isSunday } from '../format/date';
+  import { HARI, formatJam, formatRange, wib, BULAN_PENDEK } from '../format/date';
+  import { ref } from '../stores/reference.svelte';
   import SlotNames from './SlotNames.svelte';
+  import Avatar from './Avatar.svelte';
 
   let { events, positions, myId }: { events: ScheduleEvent[]; positions: Position[]; myId: string } = $props();
 
-  const weeks = $derived(groupByWeek(events));
+  const weeks = $derived(
+    groupByWeek(events).map((w) => ({
+      ...w,
+      range: formatRange(w.items[0].starts_at, w.items[w.items.length - 1].starts_at),
+    })),
+  );
+  const active = $derived((ref.data?.members ?? []).filter((m) => m.is_active));
+  const stack = $derived(active.slice(0, 5));
+
   const isMine = (e: ScheduleEvent) =>
     e.is_full_team || e.event_slots.some((s) => s.assignments.some((a) => a.profile_id === myId));
+  const cols = $derived(`grid-template-columns: 132px 64px repeat(${positions.length}, minmax(150px, 1fr)) minmax(120px, 0.8fr)`);
 </script>
 
-<!-- Desktop: tabel seperti spreadsheet -->
-<div class="table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Tanggal/Hari</th>
-        <th scope="col">Jam</th>
+{#snippet fullTeam()}
+  <span class="full-label">FULL TIM KOMSOS</span>
+  <span class="stack" aria-label="{active.length} anggota aktif">
+    {#each stack as m (m.id)}
+      <Avatar id={m.id} name={m.display_name} size={26} ring="var(--full-bg)" />
+    {/each}
+    {#if active.length > stack.length}<span class="more">+{active.length - stack.length}</span>{/if}
+  </span>
+{/snippet}
+
+<!-- Desktop / tablet: tabel -->
+<section class="card table-card" aria-label="Tabel jadwal">
+  <div class="scroll">
+    <div class="grid" role="table" aria-label="Jadwal tugas">
+      <div class="row head" role="row" style={cols}>
+        <span role="columnheader">Tanggal</span>
+        <span role="columnheader">Jam</span>
         {#each positions as p (p.id)}
-          <th scope="col" style="background: var(--pos-{p.code}, {p.color})">{p.name}</th>
+          <span role="columnheader" class="pos-head pos-{p.code}">● {p.name}</span>
         {/each}
-        <th scope="col">Ket.</th>
-      </tr>
-    </thead>
-    {#each weeks as w (w.index)}
-      <tbody>
-        <tr class="week" style="background: var(--week-{w.index % 4})">
-          <th colspan={positions.length + 3} scope="colgroup">{w.label}</th>
-        </tr>
+        <span role="columnheader">Ket.</span>
+      </div>
+
+      {#each weeks as w (w.index)}
+        <div class="band" style="background: var(--week-tint-{w.index % 4})" role="row">
+          <span class="week-pill" style="background: var(--week-{w.index % 4})" role="rowheader">{w.label}</span>
+          <span class="range">{w.range}</span>
+        </div>
         {#each w.items as e (e.id)}
-          <tr class:cancelled={e.is_cancelled}>
-            <td class="date" class:sunday={isSunday(e.starts_at)}>
-              {formatTanggalPendek(e.starts_at)}
-              {#if e.kind !== 'misa_rutin'}<div class="title">{e.title}</div>{/if}
-            </td>
-            <td>{formatJam(e.starts_at)}</td>
+          {@const p = wib(e.starts_at)}
+          <div class="row" class:cancelled={e.is_cancelled} role="row" style={cols}>
+            <span class="date" class:sunday={p.weekday === 0} role="cell">
+              <span class="dow">{HARI[p.weekday]}</span>
+              <span class="dd">{p.day} {BULAN_PENDEK[p.month - 1]}</span>
+            </span>
+            <span class="time" role="cell">{formatJam(e.starts_at)}</span>
             {#if e.is_full_team}
-              <td colspan={positions.length} class="full">FULL TIM KOMSOS</td>
+              <span class="full" role="cell" style="grid-column: span {positions.length}">{@render fullTeam()}</span>
             {:else}
-              {#each positions as p (p.id)}
-                {@const cell = cellFor(e, p.id)}
-                <td class:not-needed={cell.kind === 'not_needed'}>
+              {#each positions as pos (pos.id)}
+                {@const cell = cellFor(e, pos.id)}
+                <span class="cell" class:nn-cell={cell.kind === 'not_needed'} style="background: var(--{pos.code}-tint)" role="cell">
                   <SlotNames {cell} {myId} />
-                </td>
+                </span>
               {/each}
             {/if}
-            <td class="notes">
+            <span class="note" role="cell">
               {#if e.is_cancelled}<strong>Dibatalkan</strong>{/if}
-              {e.notes ?? (e.is_cancelled ? '' : '-')}
-            </td>
-          </tr>
+              {e.kind !== 'misa_rutin' ? e.title : ''}{e.notes ? ` ${e.notes}` : ''}{!e.notes && e.kind === 'misa_rutin' && !e.is_cancelled ? '-' : ''}
+            </span>
+          </div>
         {/each}
-      </tbody>
-    {/each}
-  </table>
-</div>
+      {/each}
+    </div>
+  </div>
+</section>
 
 <!-- HP: kartu per event -->
 <div class="cards">
   {#each weeks as w (w.index)}
-    <h3 class="week-title" style="background: var(--week-{w.index % 4})">{w.label}</h3>
+    <div class="week-head">
+      <span class="week-pill" style="background: var(--week-{w.index % 4})">{w.label}</span>
+      <span class="range">{w.range}</span>
+      <span class="line"></span>
+    </div>
     {#each w.items as e (e.id)}
-      <article class="card ev" class:cancelled={e.is_cancelled} class:mine={isMine(e)}>
-        <header>
-          <span class:sunday={isSunday(e.starts_at)}>{formatTanggalPendek(e.starts_at)}</span>
-          <span class="muted">{formatJam(e.starts_at)} · {e.title}</span>
-          {#if e.is_cancelled}<strong>Dibatalkan</strong>{/if}
-        </header>
-        {#if e.is_full_team}
-          <p class="full">FULL TIM KOMSOS</p>
-        {:else}
-          <dl>
-            {#each positions as p (p.id)}
-              {@const cell = cellFor(e, p.id)}
+      {@const p = wib(e.starts_at)}
+      <article class="ev" class:full-card={e.is_full_team} class:mine={isMine(e)} class:cancelled={e.is_cancelled}>
+        <span class="ev-date" class:sunday={p.weekday === 0}>
+          <span class="dow">{HARI[p.weekday].slice(0, 3).toUpperCase()}</span>
+          <span class="big">{p.day}</span>
+          <span class="t">{formatJam(e.starts_at)}</span>
+        </span>
+        <div class="ev-body">
+          <span class="ev-title">{e.title}{e.is_cancelled ? ' · Dibatalkan' : ''}</span>
+          {#if e.is_full_team}
+            <div class="full-row">{@render fullTeam()}</div>
+          {:else}
+            {#each positions as pos (pos.id)}
+              {@const cell = cellFor(e, pos.id)}
               {#if cell.kind !== 'not_needed'}
-                <dt><span class="dot" style="background: var(--pos-{p.code}, {p.color})"></span>{p.short_name}</dt>
-                <dd><SlotNames {cell} {myId} /></dd>
+                <div class="pos-row">
+                  <span class="pos-tag pos-{pos.code}">{pos.short_name}</span>
+                  <span class="people"><SlotNames {cell} {myId} /></span>
+                </div>
               {/if}
             {/each}
-          </dl>
-        {/if}
-        {#if e.notes}<p class="muted note">{e.notes}</p>{/if}
+            {#if positions.some((pos) => cellFor(e, pos.id).kind === 'not_needed')}
+              <span class="nn-note">
+                {positions.filter((pos) => cellFor(e, pos.id).kind === 'not_needed').map((pos) => pos.short_name).join(' & ')} tidak diperlukan
+              </span>
+            {/if}
+          {/if}
+          {#if e.notes}<span class="nn-note">{e.notes}</span>{/if}
+        </div>
       </article>
     {/each}
   {/each}
@@ -90,117 +125,259 @@
 
 <style>
   .sunday {
-    color: var(--sunday);
-    font-weight: 600;
+    background: var(--sun-bg) !important;
+    color: var(--sun-fg) !important;
   }
   .cancelled {
-    opacity: 0.6;
-  }
-  .cancelled :global(td:not(.notes)),
-  .cancelled header span {
-    text-decoration: line-through;
+    opacity: 0.55;
   }
 
-  /* Tabel */
-  .table-wrap {
+  /* ---------- tabel ---------- */
+  .table-card {
     display: none;
+    padding: 14px;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--surface);
-    font-size: 0.95rem;
+  .scroll {
+    overflow-x: auto;
   }
-  th,
-  td {
-    border: 1px solid var(--border);
-    padding: 0.45rem 0.6rem;
-    text-align: left;
-    vertical-align: top;
-  }
-  thead th {
-    font-weight: 700;
-  }
-  .week th {
-    text-align: center;
-    font-weight: 700;
-  }
-  .date {
-    white-space: nowrap;
-  }
-  .title {
-    font-size: 0.8rem;
-    color: var(--muted);
-    white-space: normal;
-  }
-  .full {
-    text-align: center;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-  .not-needed {
-    background: var(--not-needed-bg);
-    text-align: center;
-  }
-  .notes {
-    color: var(--muted);
-  }
-
-  /* Kartu */
-  .cards {
-    display: grid;
-    gap: 0.6rem;
-  }
-  .week-title {
-    margin: 0.75rem 0 0;
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radius);
-    font-size: 0.95rem;
-  }
-  .ev header {
+  .grid {
+    min-width: 820px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    align-items: baseline;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
+    flex-direction: column;
+    gap: 6px;
   }
-  .ev.mine {
-    border-left: 4px solid var(--primary);
-  }
-  .ev dl {
+  .row {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.3rem 0.75rem;
-    margin: 0;
+    gap: 6px;
+    align-items: stretch;
   }
-  .ev dt {
+  .head {
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 800;
     color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .head > span {
+    padding: 8px;
+  }
+  .head .pos-head {
+    padding: 9px 12px;
+    border-radius: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+  }
+  .band {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 6px;
+    border-radius: 14px;
   }
-  .ev dd {
-    margin: 0;
+  .week-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: var(--week-text);
+    font-size: 0.8rem;
+    font-weight: 800;
   }
-  .ev .full {
-    margin: 0;
-    text-align: left;
+  .range {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
   }
-  .dot {
-    width: 0.7rem;
-    height: 0.7rem;
+  .date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 14px;
+    background: var(--date-bg);
+    color: var(--date-fg);
+  }
+  .dow {
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .dd {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .time {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 14px;
+  }
+  .nn-cell {
+    justify-content: center;
+    background: repeating-linear-gradient(135deg, var(--nn-a) 0 6px, var(--nn-b) 6px 12px) !important;
+  }
+  .full {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--full-bg);
+    color: var(--full-fg);
+  }
+  .full-label {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .stack {
+    display: inline-flex;
+    align-items: center;
+  }
+  .stack :global(.avatar + .avatar) {
+    margin-left: -6px;
+  }
+  .more {
+    margin-left: -6px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    display: inline-block;
-    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .note {
-    margin: 0.5rem 0 0;
-    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
   }
 
-  @media (min-width: 640px) {
-    .table-wrap {
+  /* ---------- kartu HP ---------- */
+  .cards {
+    display: grid;
+    gap: 10px;
+  }
+  .week-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .line {
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  .ev {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .ev.mine {
+    border-color: var(--accent-strong);
+  }
+  .ev.full-card {
+    background: var(--full-bg);
+    color: var(--full-fg);
+    border-color: transparent;
+  }
+  .ev-date {
+    width: 56px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    align-self: flex-start;
+    background: var(--date-bg);
+    color: var(--date-fg);
+  }
+  .full-card .ev-date {
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+  }
+  .big {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .t {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .ev-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ev-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .full-card .ev-title {
+    color: inherit;
+    opacity: 0.85;
+  }
+  .full-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .pos-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .pos-tag {
+    width: 60px;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .nn-note {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .table-card {
       display: block;
     }
     .cards {

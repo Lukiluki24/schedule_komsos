@@ -28,3 +28,16 @@ describe('kelompok minggu (Senin–Minggu)', () => {
     ]);
   });
 });
+
+import { monthStats } from '../src/lib/schedule/model';
+
+describe('statistik bulan', () => {
+  it('menghitung event, pos kosong, tugas saya', () => {
+    const events = SAMPLE_MONTHS.find((m) => m.month === 12)!.events.map((e) => toEvent(e));
+    const s = monthStats(events, 'Kevin');
+    expect(s.events).toBe(13);
+    expect(s.unfilled).toBe(3); // 1 Jan: OBS, Sosmed, Perkap kosong
+    expect(s.changed).toBe(0);
+    expect(s.mine).toBe(6); // 4, 5, 19 Des + 3 FULL TIM
+  });
+});
