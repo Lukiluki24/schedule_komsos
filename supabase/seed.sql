@@ -1,0 +1,2 @@
+-- Seed khusus Supabase lokal (supabase db reset). Data wajib (positions, settings)
+-- ada di migrasi 20261204000004_seed.sql; akun anggota dibuat lewat scripts/create-users.ts.
