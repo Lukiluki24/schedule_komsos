@@ -23,7 +23,7 @@ Progres: M1 (fondasi) selesai. Berikutnya M2 (lihat jadwal).
   CSS biasa dengan variabel, tanpa library UI.
 - Supabase project `mjqemeaurwpcqwfmnwyy` (Singapore): Postgres + RLS + RPC, Auth username/password
   (email sintetis `<username>@komsos.local`), Edge Function `admin-users`.
-- Hosting: Cloudflare Workers static assets, auto-deploy dari `main`.
+- Hosting: Cloudflare Workers static assets, auto-deploy dari `main`. Produksi: https://schedule-komsos.bedeng.workers.dev
 - Windows + PowerShell: pakai `npx.cmd` / `npm.cmd` (execution policy memblokir `npx.ps1`).
 - Supabase CLI ada di devDependencies; perintah ke project online butuh `--remote`
   (`npm run db:push`, `npm run fn:deploy`). Tidak ada Docker / Supabase lokal.

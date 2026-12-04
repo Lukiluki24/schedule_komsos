@@ -80,7 +80,7 @@ memanggil Edge Function `admin-users`.
 
 ## Deploy ke Cloudflare
 
-Produksi: https://schedule-komsos.luckyw2456.workers.dev (Cloudflare Workers, auto-deploy dari `main`).
+Produksi: https://schedule-komsos.bedeng.workers.dev (Cloudflare Workers, auto-deploy dari `main`).
 
 1. Cloudflare Dashboard → Workers & Pages → Create → import repo `schedule_komsos`.
 2. Build command `npm run build`, output / assets directory `dist`. Node dikunci lewat `.node-version`.
