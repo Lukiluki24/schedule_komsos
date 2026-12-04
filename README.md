@@ -31,6 +31,7 @@ Perintah lain:
 | `npm run db:push` | jalankan migrasi `supabase/migrations/` ke project Supabase yang di-link |
 | `npm run fn:deploy` | deploy Edge Function `admin-users` |
 | `npm run create-users` | buat akun awal semua anggota |
+| `npm run seed-sample` | isi jadwal contoh Nov–Des 2026 (terbit); `npm run seed-sample -- --hapus` untuk menghapus |
 
 ## Setup Supabase (sekali)
 
@@ -109,7 +110,7 @@ tests/                 Vitest
 ## Progres milestone
 
 - [x] M1 — Fondasi (setup, skema + RLS, login, Edge Function akun, layout)
-- [ ] M2 — Lihat jadwal
+- [x] M2 — Lihat jadwal (tabel + kartu, Tugas Saya, filter, ekspor teks WhatsApp + PNG/PDF)
 - [ ] M3 — Kelola jadwal admin
 - [ ] M4 — Tukar langsung & penanda
 - [ ] M5 — Pelengkap

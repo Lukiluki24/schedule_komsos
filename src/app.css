@@ -13,6 +13,12 @@
   --pos-obs: #b7e1cd;
   --pos-sosmed: #fff2cc;
   --pos-perkap: #d9d9d9;
+  --not-needed-bg: #f4cccc;
+  --sunday: #c62828;
+  --week-0: #d9ead3;
+  --week-1: #ead1f5;
+  --week-2: #d5c6ec;
+  --week-3: #cfe2f3;
   --radius: 10px;
   --nav-h: 60px;
   --sidebar-w: 220px;
@@ -35,6 +41,12 @@
     --pos-obs: #1f4d37;
     --pos-sosmed: #4d4220;
     --pos-perkap: #3a3d42;
+    --not-needed-bg: #4a2626;
+    --sunday: #ff8a80;
+    --week-0: #24402a;
+    --week-1: #3b2a45;
+    --week-2: #33294d;
+    --week-3: #1f3448;
   }
 }
 
@@ -146,4 +158,38 @@ textarea {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.badge-draft {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.me {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.changed {
+  background: var(--changed-bg);
+  border-radius: 4px;
+  padding: 0 0.2rem;
+}
+
+.unknown {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-radius: 4px;
+  padding: 0 0.2rem;
 }

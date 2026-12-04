@@ -15,7 +15,8 @@ Equipment (Perkap). Semua teks UI dalam Bahasa Indonesia.
 4. **supabase/migrations/** — skema & RLS yang sudah berjalan di produksi. Jangan ubah migrasi lama;
    perubahan skema selalu lewat file migrasi baru.
 
-Progres: M1 (fondasi) selesai. Berikutnya M2 (lihat jadwal).
+Progres: M1 (fondasi) dan M2 (lihat jadwal + ekspor teks WA/PNG/PDF) selesai. Berikutnya M3 (kelola jadwal admin).
+Data contoh Nov–Des 2026 ada di produksi (`npm run seed-sample -- --hapus` untuk menghapus sebelum dipakai tim).
 
 ## Stack & lingkungan
 

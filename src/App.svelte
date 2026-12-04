@@ -5,7 +5,6 @@
   import Nav from './lib/components/Nav.svelte';
   import Login from './routes/Login.svelte';
   import MyDuties from './routes/MyDuties.svelte';
-  import Schedule from './routes/Schedule.svelte';
   import History from './routes/History.svelte';
   import Availability from './routes/Availability.svelte';
   import Profile from './routes/Profile.svelte';
@@ -22,7 +21,7 @@
 
   const routes: Route[] = [
     { pattern: '/', component: MyDuties },
-    { pattern: '/jadwal/:tahun/:bulan', component: Schedule },
+    { pattern: '/jadwal/:tahun/:bulan', load: () => import('./routes/Schedule.svelte') },
     { pattern: '/riwayat/:tahun/:bulan', component: History },
     { pattern: '/ketersediaan', component: Availability },
     { pattern: '/profil', component: Profile },

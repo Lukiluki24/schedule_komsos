@@ -11,10 +11,13 @@
     "test": "vitest run",
     "create-users": "node --env-file=.env.local scripts/create-users.ts",
     "db:push": "supabase db push --remote",
-    "fn:deploy": "supabase functions deploy admin-users --use-api --remote"
+    "fn:deploy": "supabase functions deploy admin-users --use-api --remote",
+    "seed-sample": "node --env-file=.env.local scripts/seed-sample.ts"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0"
+    "@supabase/supabase-js": "^2.120.0",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^4.2.1"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
