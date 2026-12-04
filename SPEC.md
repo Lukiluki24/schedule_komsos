@@ -86,7 +86,7 @@ App harus mengikuti cara tim menyusun jadwal sekarang: per bulan, dikelompokkan 
 | Pos tidak diperlukan | Pos sengaja dikosongkan untuk event itu (sel merah di spreadsheet) | Jumat 6 Nov: hanya OBS (Lucky & Kevin) |
 | FULL TIM KOMSOS | Semua anggota aktif bertugas | 24, 25, 31 Des 2026 |
 | Belum ditentukan | Event sudah ada tapi petugas belum diisi, ditampilkan "(?)" | 1 Jan 2027 |
-| Kelompok minggu | Pengelompokan tampilan: Minggu Pertama s/d Keempat/Kelima | Minggu Kedua = 14–15 Nov |
+| Kelompok minggu | Pengelompokan tampilan: Minggu Pertama s/d Keempat/Kelima (aturan di bawah) | Minggu Kedua = 14–15 Nov |
 | Ket. | Catatan bebas per event | "-" |
 
 **Pola jadwal rutin** (dari contoh November–Desember 2026):
@@ -95,6 +95,13 @@ App harus mengikuti cara tim menyusun jadwal sekarang: per bulan, dikelompokkan 
 - Jumat pertama 19:00, biasanya hanya pos OBS.
 - Hari raya ditambahkan manual oleh admin (Malam Natal, Natal, Malam Tahun Baru, dll.).
 - Hari Minggu ditampilkan dengan teks merah di tabel.
+
+**Aturan kelompok minggu & kepemilikan bulan** (diputuskan 4 Des 2026):
+
+- Satu "minggu" = **Senin–Minggu** (tanggal WIB). Kelompok diberi nomor urut mulai dari minggu pertama yang punya event di jadwal bulan itu: Minggu Pertama, Kedua, Ketiga, Keempat, Kelima, Keenam.
+- Event menjadi milik jadwal bulan sesuai `events.month_id`, bukan sekadar tanggalnya. Saat generate, **akhir pekan yang terbelah dua bulan ikut bulan hari Sabtunya**: Sab 31 Okt + Min 1 Nov 2026 → jadwal Oktober; Sab 2 + Min 3 Jan 2027 → jadwal Januari.
+- Admin boleh memasukkan event bulan berikutnya ke jadwal bulan ini (mis. 1 Jan 2027 di jadwal Desember 2026). Event itu ikut dikelompokkan dengan aturan Senin–Minggu yang sama.
+- Contoh Desember 2026: Pertama = 4, 5, 6 · Kedua = 12, 13 · Ketiga = 19, 20 · Keempat = 24, 25, 26, 27 · Kelima = 31 Des, 1 Jan.
 
 **Urutan nama di format WhatsApp** selalu OBS, lalu Sosmed, lalu Perkap. Contoh `Tanggal 5 Desember 2026: Kevin, Cicil, Mas Angga` berarti Kevin di OBS, Cicil di Sosmed, Mas Angga di Perkap.
 
@@ -200,7 +207,7 @@ Setiap kebutuhan punya ID agar mudah dirujuk saat meminta AI mengerjakan atau me
 ### G. Terbit & ekspor
 
 - **FR-G1** Jadwal per bulan berstatus Draft atau Terbit. Anggota hanya melihat bulan yang terbit.
-- **FR-G2** Ekspor teks WhatsApp persis format ini (contoh output yang benar):
+- **FR-G2** Ekspor teks WhatsApp persis format ini (contoh output yang benar). Contoh ini **potongan**: tanggal 19–20, 25–27, dan 31 Des dihilangkan; pada jadwal lengkap, 24 Des (Minggu Keempat) dan 1 Jan (Minggu Kelima) dipisah baris kosong.
 
 ```text
 ---JADWAL DESEMBER 2026---
