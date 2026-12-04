@@ -22,14 +22,27 @@
   .month-nav {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   h1 {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     white-space: nowrap;
   }
   .btn {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border-radius: 12px;
     border: 1px solid var(--border);
+  }
+  @media (min-width: 900px) {
+    h1 {
+      font-size: 1.6rem;
+    }
+    .btn {
+      width: 44px;
+      height: 44px;
+    }
   }
 </style>

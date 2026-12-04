@@ -3,7 +3,7 @@
   import { nameOf } from '../stores/reference.svelte';
   import Avatar from './Avatar.svelte';
 
-  let { cell, myId }: { cell: Cell; myId: string } = $props();
+  let { cell, myId, compact = false }: { cell: Cell; myId: string; compact?: boolean } = $props();
 </script>
 
 {#if cell.kind === 'not_needed'}
@@ -16,11 +16,12 @@
   {#each cell.people as p (p.assignmentId)}
     <span
       class="chip"
+      class:compact
       class:mine={p.profileId === myId}
       class:changed={p.changed}
       title={p.changed && p.originalProfileId ? `Berubah dari jadwal awal · semula: ${nameOf(p.originalProfileId)}` : undefined}
     >
-      <Avatar id={p.profileId} name={nameOf(p.profileId)} size={22} />
+      <Avatar id={p.profileId} name={nameOf(p.profileId)} size={compact ? 18 : 22} />
       <span class="nm">{nameOf(p.profileId)}</span>
       {#if p.changed}<span class="mark" aria-label="berubah dari jadwal awal">⇄</span>{/if}
       {#if p.profileId === myId}<span class="sr-only">(tugasmu)</span>{/if}
@@ -44,6 +45,11 @@
     font-weight: 700;
     color: var(--text);
     max-width: 100%;
+  }
+  .chip.compact {
+    gap: 5px;
+    padding: 2px 8px 2px 2px;
+    font-size: 0.8rem;
   }
   .nm {
     white-space: nowrap;

@@ -86,11 +86,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 52px;
-    border-radius: 16px;
+    gap: 2px;
+    min-height: 48px;
+    border-radius: 14px;
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
     font-weight: 700;
     text-decoration: none;
   }

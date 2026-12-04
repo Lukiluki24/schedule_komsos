@@ -42,12 +42,6 @@
   const dutyDays = $derived(new Set(duties.filter((d) => !d.isCancelled).map((d) => wib(d.startsAt).dayNumber)));
   const today = wib(now).dayNumber;
 
-  const stats = $derived({
-    month: duties.filter((d) => d.year === ym.year && d.month === ym.month && !d.isCancelled).length,
-    full: duties.filter((d) => d.fullTeam && !d.isCancelled).length,
-    days: next ? Math.max(0, dayDiff(next.startsAt, now)) : null,
-  });
-
   function countdown(iso: string): string {
     const ms = Date.parse(iso) - Date.now();
     if (ms <= 0) return 'Sedang berlangsung';
@@ -131,14 +125,6 @@
           <a class="btn btn-primary" href={href(`/jadwal/${ym.year}/${ym.month}`)}>Lihat jadwal bulan ini</a>
         </section>
       {/if}
-
-      <div class="stats">
-        <div class="card stat"><span class="num c1">{stats.month}</span><span class="lbl">tugas bulan ini</span></div>
-        <div class="card stat"><span class="num c2">{stats.full}</span><span class="lbl">FULL TIM</span></div>
-        <div class="card stat">
-          <span class="num c3">{stats.days ?? '–'}</span><span class="lbl">hari ke tugas berikutnya</span>
-        </div>
-      </div>
     </div>
 
     <section class="side-col" aria-labelledby="next-title">
@@ -319,29 +305,86 @@
     margin-top: 0;
   }
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px;
-  }
-  .num {
-    font-size: 1.6rem;
-    font-weight: 800;
-    line-height: 1.1;
-  }
-  .c1 { color: var(--primary); }
-  .c2 { color: var(--accent-strong); }
-  .c3 { color: var(--perkap-fg); }
-  .lbl {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--muted);
+  /* HP: ukuran ringkas */
+  @media (max-width: 899px) {
+    .hello {
+      gap: 12px;
+      padding: 14px 16px 12px;
+    }
+    .name {
+      font-size: 1.2rem;
+    }
+    .soft {
+      font-size: 0.8rem;
+    }
+    .week li {
+      padding: 5px 0;
+      border-radius: 11px;
+    }
+    .dn {
+      font-size: 0.65rem;
+    }
+    .dd {
+      font-size: 0.9rem;
+    }
+    .hero {
+      padding: 14px;
+      gap: 4px;
+      border-radius: 18px;
+    }
+    .hero .soft {
+      font-size: 0.8rem;
+    }
+    .pill,
+    .count {
+      font-size: 0.68rem;
+      padding: 4px 8px;
+    }
+    .pos {
+      font-size: 1.35rem;
+    }
+    .partners {
+      font-size: 0.8rem;
+    }
+    .hero-actions {
+      margin-top: 6px;
+    }
+    .hero-actions .btn {
+      min-height: 40px;
+      font-size: 0.875rem;
+    }
+    .list-head h2 {
+      font-size: 1rem;
+    }
+    .list {
+      gap: 8px;
+    }
+    .item {
+      padding: 10px;
+      gap: 10px;
+      border-radius: 16px;
+    }
+    .date {
+      width: 42px;
+      height: 46px;
+      border-radius: 12px;
+    }
+    .dow {
+      font-size: 0.62rem;
+    }
+    .day {
+      font-size: 1.05rem;
+    }
+    .info strong {
+      font-size: 0.875rem;
+    }
+    .info .muted {
+      font-size: 0.75rem;
+    }
+    .item :global(.pos-chip) {
+      font-size: 0.66rem;
+      padding: 3px 8px;
+    }
   }
 
   .list-head {

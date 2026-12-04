@@ -106,7 +106,7 @@
               {#if cell.kind !== 'not_needed'}
                 <div class="pos-row">
                   <span class="pos-tag pos-{pos.code}">{pos.short_name}</span>
-                  <span class="people"><SlotNames {cell} {myId} /></span>
+                  <span class="people"><SlotNames {cell} {myId} compact /></span>
                 </div>
               {/if}
             {/each}
@@ -269,16 +269,23 @@
     color: var(--muted);
   }
 
-  /* ---------- kartu HP ---------- */
+  /* ---------- kartu HP (ringkas) ---------- */
   .cards {
     display: grid;
-    gap: 10px;
+    gap: 8px;
+  }
+  .cards .week-pill {
+    padding: 3px 10px;
+    font-size: 0.72rem;
+  }
+  .cards .range {
+    font-size: 0.75rem;
   }
   .week-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 6px;
   }
   .line {
     flex: 1;
@@ -288,9 +295,9 @@
   }
   .ev {
     display: flex;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 20px;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 16px;
     background: var(--surface);
     border: 1px solid var(--border);
   }
@@ -303,10 +310,10 @@
     border-color: transparent;
   }
   .ev-date {
-    width: 56px;
+    width: 44px;
     flex-shrink: 0;
-    border-radius: 14px;
-    padding: 8px 0;
+    border-radius: 12px;
+    padding: 6px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -319,13 +326,16 @@
     background: rgba(255, 255, 255, 0.16);
     color: inherit;
   }
+  .ev-date .dow {
+    font-size: 0.65rem;
+  }
   .big {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     font-weight: 800;
     line-height: 1;
   }
   .t {
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 700;
   }
   .ev-body {
@@ -333,10 +343,10 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
   }
   .ev-title {
-    font-size: 0.875rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--muted);
   }
@@ -352,26 +362,29 @@
   }
   .pos-row {
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
   }
   .pos-tag {
-    width: 60px;
+    width: 50px;
     flex-shrink: 0;
     text-align: center;
-    padding: 5px 0;
-    border-radius: 8px;
-    font-size: 0.75rem;
+    padding: 3px 0;
+    border-radius: 7px;
+    font-size: 0.66rem;
     font-weight: 800;
   }
   .people {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
   }
+  .full-row .full-label {
+    font-size: 0.85rem;
+  }
   .nn-note {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 600;
     color: var(--muted);
   }

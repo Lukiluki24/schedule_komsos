@@ -1,23 +1,36 @@
 <script lang="ts"></script>
 
-<ul class="legend" aria-label="Keterangan">
-  <li><span class="k changed">Nama ⇄</span> berubah dari jadwal awal</li>
-  <li><span class="k unknown">(?)</span> belum terisi</li>
-  <li><span class="k nn">—</span> tidak diperlukan</li>
-  <li><span class="k mine">Nama</span> tugasmu</li>
-</ul>
+<details class="legend-box">
+  <summary>Keterangan warna</summary>
+  <ul class="legend">
+    <li><span class="k changed">Nama ⇄</span> berubah dari jadwal awal</li>
+    <li><span class="k unknown">(?)</span> belum terisi</li>
+    <li><span class="k nn">—</span> tidak diperlukan</li>
+    <li><span class="k mine">Nama</span> tugasmu</li>
+  </ul>
+</details>
 
 <style>
+  .legend-box {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 6px 14px;
     list-style: none;
-    padding: 0;
-    margin: 14px 0;
-    font-size: 0.85rem;
+    padding: 4px 0 0;
+    margin: 0;
     font-weight: 600;
-    color: var(--muted);
   }
   li {
     display: flex;
@@ -25,7 +38,7 @@
     gap: 6px;
   }
   .k {
-    padding: 2px 9px;
+    padding: 1px 8px;
     border-radius: 999px;
     font-weight: 800;
     color: var(--text);

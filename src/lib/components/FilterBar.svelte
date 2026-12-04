@@ -20,5 +20,16 @@
 <style>
   .segmented {
     border: 1px solid var(--border);
+    flex-wrap: nowrap;
+    padding: 3px;
+    border-radius: 14px;
+  }
+  .segmented button {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 0 0.7rem;
+    border-radius: 11px;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 </style>
