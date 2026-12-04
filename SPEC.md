@@ -157,7 +157,7 @@ Setiap kebutuhan punya ID agar mudah dirujuk saat meminta AI mengerjakan atau me
   - **Serahkan ke orang lain**: memilih anggota pengganti yang mengambil alih tugasnya tanpa tukar balik.
 - **FR-B3** Admin bisa melakukan hal yang sama pada tugas siapa pun, dari halaman Jadwal atau Susun Jadwal.
 - **FR-B4** Tidak ada batas waktu pengajuan. Satu-satunya batas: event yang sudah dimulai tidak bisa diubah oleh anggota (admin tetap bisa, untuk koreksi).
-- **FR-B5** Pilihan orang/tugas tujuan hanya menampilkan anggota aktif. Peringatan (bukan blokir) bila tujuan tidak punya keahlian di pos itu, menandai tidak tersedia, atau jadi bertugas 2 kali dalam 1 hari. Blokir bila hasilnya membuat 1 orang 2 kali di event yang sama.
+- **FR-B5** Pilihan orang/tugas tujuan hanya menampilkan anggota aktif. Anggota yang punya keahlian di pos itu ditampilkan lebih dulu (seperti FR-C1), tetapi semua anggota aktif bisa dipilih. Peringatan (bukan blokir) bila tujuan menandai tidak tersedia atau jadi bertugas 2 kali dalam 1 hari. Blokir bila hasilnya membuat 1 orang 2 kali di event yang sama.
 - **FR-B6** Sebelum disimpan, tampil ringkasan "Sebelum → Sesudah" untuk kedua tugas. Catatan/alasan opsional.
 - **FR-B7** Setelah disimpan: jadwal langsung berubah untuk semua (Realtime), sel diberi penanda perubahan (lihat bagian E), dan orang yang tugasnya ikut berubah menerima notifikasi in-app.
 - **FR-B8** Tombol "Kirim ke WhatsApp" setelah simpan membuka `wa.me` dengan teks siap kirim, mis. "Jadwal 5 Des 2026 18:00 (OBS) sekarang Dalton, menggantikan Kevin."
@@ -165,12 +165,12 @@ Setiap kebutuhan punya ID agar mudah dirujuk saat meminta AI mengerjakan atau me
 
 ### C. Alokasi jadwal (admin)
 
-- **FR-C1** Admin mengklik sel pos lalu memilih satu atau lebih anggota dari daftar. Daftar diurutkan dari yang paling sedikit bertugas bulan itu.
-- **FR-C2** Peringatan (bukan blokir) bila: anggota tidak punya keahlian di pos itu, anggota menandai tidak tersedia, anggota bertugas di 2 event dalam 1 hari, atau anggota sudah melebihi batas tugas per bulan.
+- **FR-C1** Admin mengklik sel pos lalu memilih satu atau lebih anggota dari daftar. Admin bisa mengalokasikan **anggota aktif mana pun** ke pos mana pun; keahlian tidak membatasi. Keahlian hanya menentukan urutan: daftar dibagi dua kelompok, **"Punya keahlian di pos ini"** di atas dan **"Lainnya"** di bawah; di dalam tiap kelompok diurutkan dari yang paling sedikit bertugas bulan itu, lalu nama.
+- **FR-C2** Peringatan (bukan blokir) bila: anggota menandai tidak tersedia, anggota bertugas di 2 event dalam 1 hari, atau anggota sudah melebihi batas tugas per bulan. Tidak punya keahlian di pos itu **bukan** peringatan.
 - **FR-C3** Blokir bila: orang yang sama 2 kali di event yang sama, atau anggota nonaktif.
 - **FR-C4** Panel rekap di samping tabel: jumlah tugas per anggota bulan ini, per pos.
 - **FR-C5** Tombol "Salin pola bulan lalu": mengisi event bulan ini dengan rotasi petugas bulan sebelumnya sebagai draft.
-- **FR-C6** (Opsional, milestone akhir) Tombol "Isi otomatis": algoritma rotasi yang meratakan jumlah tugas, mematuhi keahlian dan ketersediaan. Hasilnya draft yang bisa diedit.
+- **FR-C6** (Opsional, milestone akhir) Tombol "Isi otomatis": algoritma rotasi yang meratakan jumlah tugas, mengutamakan anggota yang punya keahlian di pos itu dan mematuhi ketersediaan. Hasilnya draft yang bisa diedit.
 
 ### D. Pindahkan jadwal (admin)
 
@@ -239,7 +239,7 @@ Tukar langsung berlaku setelah disimpan, tanpa persetujuan rekan maupun admin. K
 
 1. Petugas (atau admin) membuka tugas di Tugas Saya atau di tabel Jadwal, lalu menekan **Tukar**.
 2. Memilih jenis: **Tukar dengan tugas orang lain** atau **Serahkan ke orang lain**.
-3. Memilih tugas atau orang tujuan. App menampilkan peringatan bila ada (keahlian, ketersediaan, 2 tugas sehari).
+3. Memilih tugas atau orang tujuan. Anggota dengan keahlian di pos itu tampil paling atas. App menampilkan peringatan bila ada (ketersediaan, 2 tugas sehari).
 4. Mengecek ringkasan "Sebelum → Sesudah", mengisi catatan bila perlu, lalu **Simpan**.
 5. Jadwal langsung berubah untuk semua orang, sel diberi penanda biru + ⇄, perubahan masuk Riwayat, dan orang yang tugasnya ikut berubah menerima notifikasi.
 6. Bila salah, pembuat perubahan atau admin menekan **Kembalikan** di Riwayat.
@@ -513,7 +513,7 @@ Di HP, tabel diganti kartu per event agar tidak perlu geser horizontal.
 
 ### Mode admin di tabel
 
-- Klik sel = buka pemilih anggota (bottom sheet di HP, popover di desktop) dengan pencarian, urutan "paling sedikit bertugas", dan ikon peringatan.
+- Klik sel = buka pemilih anggota (bottom sheet di HP, popover di desktop) dengan pencarian, kelompok "Punya keahlian di pos ini" di atas lalu "Lainnya" (tiap kelompok urut paling sedikit bertugas), dan ikon peringatan. Keahlian tidak membatasi pilihan.
 - Drag-drop nama antar sel di desktop (pakai HTML5 drag & drop bawaan, tanpa library).
 - Badge "Draft" atau "Terbit" di atas tabel. Perubahan pada bulan terbit memunculkan konfirmasi "Anggota akan diberi tahu".
 
