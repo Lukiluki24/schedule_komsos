@@ -34,11 +34,11 @@ Perintah lain:
 
 ## Setup Supabase (sekali)
 
-1. Buat project (region **Singapore**). Project saat ini: `sdyfcthvjlevghhphynn`.
+1. Buat project (region **Singapore**). Project saat ini: `mjqemeaurwpcqwfmnwyy`.
 2. Hubungkan repo ke project, lalu jalankan migrasi:
    ```bash
    npx supabase login
-   npx supabase link --project-ref sdyfcthvjlevghhphynn
+   npx supabase link --project-ref mjqemeaurwpcqwfmnwyy
    npm run db:push
    ```
 3. Dashboard → Authentication → Sign In / Providers:
