@@ -80,14 +80,14 @@ memanggil Edge Function `admin-users`.
 
 ## Deploy ke Cloudflare
 
-Produksi: https://schedule-komsos.luckyw2456.workers.dev (Cloudflare Workers, auto-deploy dari ).
+Produksi: https://schedule-komsos.luckyw2456.workers.dev (Cloudflare Workers, auto-deploy dari `main`).
 
-1. Cloudflare Dashboard → Workers & Pages → Create → import repo .
-2. Build command , output / assets directory . Node dikunci lewat .
+1. Cloudflare Dashboard → Workers & Pages → Create → import repo `schedule_komsos`.
+2. Build command `npm run build`, output / assets directory `dist`. Node dikunci lewat `.node-version`.
 3. **Variabel build** (bukan variabel runtime): Worker → Settings → **Build** → Variables and secrets:
-    dan  (publishable key). Vite menanam nilai ini saat build;
+   `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (publishable key). Vite menanam nilai ini saat build;
    variabel runtime Worker tidak terbaca oleh app statis.
-4. Hash routing dipakai, jadi tidak perlu  / SPA fallback.
+4. Hash routing dipakai, jadi tidak perlu `_redirects` / SPA fallback.
 
 ## Keep-alive Supabase
 
