@@ -10,8 +10,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
     "create-users": "node --env-file=.env.local scripts/create-users.ts",
-    "db:push": "supabase db push",
-    "fn:deploy": "supabase functions deploy admin-users --use-api"
+    "db:push": "supabase db push --remote",
+    "fn:deploy": "supabase functions deploy admin-users --use-api --remote"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0"
