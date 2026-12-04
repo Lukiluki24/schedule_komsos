@@ -28,7 +28,10 @@
     <p class="muted">Masuk dengan username dari admin.</p>
 
     {#if !isConfigured}
-      <p class="banner">App belum terhubung ke Supabase (.env.local belum diisi).</p>
+      <p class="banner">
+        App belum terhubung ke Supabase: VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY belum diisi saat build
+        (lokal: .env.local; Cloudflare: variabel build).
+      </p>
     {/if}
 
     <div class="field">
